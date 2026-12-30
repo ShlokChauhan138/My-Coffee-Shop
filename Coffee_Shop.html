@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+        
+        <style>
+            * {
+                transition: all 1s ease;
+            }
+            :root{
+                --vDark: rgb(131, 81, 81);
+                --dark: rgb(188, 161, 161);
+                --light: rgb(199, 176, 176);
+                --txt: black;
+                --logoFilter: none;
+            }
+            html {
+                scroll-padding-top: 110px;
+                scroll-behavior: smooth;
+            }
+            body{
+                background-color: var(--light);
+                font-family: 'Montserrat', sans-serif;
+                color: var(--txt);
+            }
+            #mainImg {
+                height: 500px;
+                max-width: 100%;
+                border-radius: 20px;
+                display: block;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                margin-left: auto;
+            }
+            nav{
+                background-color: var(--vDark);
+                color: white;
+            }
+            #logoImg {
+                height: 70px;
+                width: auto;
+                margin: 0px;
+                filter: var(--logoFilter, none);
+            }
+            #inner-main{
+                margin-top: 150px;
+            }
+            b{
+                text-decoration: dotted brown underline;
+                font-family: Georgia, serif;
+            }
+            small{
+                font-size: smaller;
+            }
+            mark{
+                background-color: rgb(250 250 0 / 0.6);
+            }
+            #home{
+                outline: 2px solid var(--vDark);
+                border-radius: 20px;
+                background-color: var(--dark);
+                box-shadow: 10px 10px var(--vDark);
+                margin-bottom: 40px;
+            }
+            .headingSideMargin{
+                margin: 40px 5px 30px 0px;
+            }
+            .subMenu{
+                background-color: var(--dark);
+                border-radius: 20px;
+                margin: 2px;
+                padding: 10px;
+            }
+            #coffee .subMenu{
+                max-width: 40%;
+            }
+            #snacks .subMenu{
+                max-width: 30%;
+            }
+            .menuCat{
+                margin-bottom: 60px;
+            }
+            .timeline li{
+                margin: 0;
+                padding: 20px 10px;
+                min-height: 125px;
+            }
+            .timeline li:nth-child(1) {
+                border-left: 5px solid var(--primary);
+                background-color: rgb(from var(--primary) r g b / 0.3);
+            }
+            .timeline li:nth-child(2) {
+                border-left: 5px solid var(--danger);
+                background-color: rgb(from var(--danger) r g b / 0.3);
+            }
+            .timeline li:nth-child(3) {
+                border-left: 5px solid var(--warning);
+                background-color: rgb(from var(--warning) r g b / 0.3);
+            }
+            .timeline li:nth-child(4) {
+                border-left: 5px solid var(--success);
+                background-color: rgb(from var(--success) r g b / 0.3);
+            }
+            .timeline li:nth-child(5) {
+                border-left: 5px solid var(--info);
+                background-color: rgb(from var(--info) r g b / 0.3);
+            }
+            .timeline li:nth-child(6) {
+                border-left: 5px solid var(--teal);
+                background-color: rgb(from var(--teal) r g b / 0.3);
+            }
+
+            .timeline .desc{
+                padding-left: 25px;
+            }
+            .label{
+                font-size: 15px;
+                font-family: "Microsoft JhengHei";
+                text-transform: uppercase;
+            }
+            .filter-hot .menuCat {
+                margin-bottom: 10px;
+            }
+            .filter-hot .subMenu:not(.hot),
+            .filter-cold .subMenu:not(.cold),        
+            .filter-bakery .subMenu:not(.bakery),
+            .filter-snacks .subMenu:not(.snacks),
+            .filter-hot h1:not(.hot),
+            .filter-cold h1:not(.cold),        
+            .filter-bakery h1:not(.bakery),
+            .filter-snacks h1:not(.snacks)
+            {
+                display: none;
+            }
+            .filter-hot .menuCat,
+            .filter-cold .menuCat,
+            .filter-bakery .menuCat,
+            .filter-snacks .menuCat {
+                margin-bottom: 10px;
+            }
+            #menu-wrapper > button{
+                border-radius: 10px;
+                padding: 10px;
+                background-color: var(--dark);
+                border: none;
+                box-shadow: 5px 5px var(--vDark);
+                transition: transform 0.1s ease, background-color 1s ease;
+                margin-right: 5px;
+                color: var(--txt);
+            }
+            #menu-wrapper > button:hover{
+                transform: scale(1.1);
+            }
+            #menu-wrapper > button:active{
+                transform: scale(0.9);
+            }
+        </style>
+
+        <title>My Coffee Shop</title>
+    </head>
+    <body>
+        <nav id="nav" class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container">
+                <a href="#home" class="navbar-brand"><img src="CoffeeCup.png" alt="Logo" id="logoImg"></a>
+                <button class="navbar-toggler" data-toggle="collapse" data-target="#links" aria-label="Toggle Navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="links">
+                    <ul class="navbar-nav ml-auto align-items-lg-center">
+                        <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="#abt" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="#journey" class="nav-link">Our Journey</a></li>
+                        <li class="nav-item"><a href="#menu" class="nav-link">Menu</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="mode(event);">Mode</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container-fluid">
+            <header id="home">
+                <div class="container-fluid" id="inner-main">
+                    <div class="row align-items-end mt-5">
+                        <div class="col-lg-8 mb-5 pb-lg-5">
+                            <p id="greeting" class="label">Welcome to My Coffee Shop!</p>
+                            <div class="mb-4 display-3">Start your day with<br><b>My Coffee Shop</b>'s coffee!</div>
+
+                            <p class="lead mb-4">This is my coffee shop. 
+                                Freshly roasted, richly brewed, and crafted to turn every morning into your favourite ritual. 
+                                You will find the world's best coffee here. Try it now!
+                            </p>
+
+                            <a href="#" class="btn btn-danger mr-2 mb-2">Order a drink</a>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <img
+                                src="https://images.unsplash.com/photo-1691442096776-b3c785f1ac33?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                                alt="COFFEE"
+                                id="mainImg"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <p class="display-4 headingSideMargin" id="abt">About</p>
+            <section class="container">
+                
+                <p>At <strong>My Coffee Shop</strong>, every cup starts with <strong>freshly roasted beans</strong>, steady hands, and zero rush. We built this space to feel like your <strong>favourite corner of the neighbourhood</strong>—the kind of place where the espresso pulls rich and smooth, the filter coffee tastes like comfort, and the people behind the counter <strong>actually remember your order</strong>.</p>
+                <p>Whether you are stopping in for a quick morning brew before work, settling into a table with your laptop, or catching up with old friends over something warm and sweet, <strong>you always have a seat here</strong>. Pull up a chair, take a slow breath, and make My Coffee Shop <strong>your daily pause</strong>.</p>
+                <p>Bring your laptop for <strong>fast Wi-Fi</strong> and <strong>plenty of plug points</strong>!</p>
+
+                <h3>The Cafe is <mark>ABSOLUTELY great</mark>, especially its <mark>Latte</mark>! <small>- A customer</small></h3>
+            </section>
+
+            <p class="display-4 headingSideMargin" id="journey">Our Journey</p>
+            <section class="container">
+                <ol class="list-unstyled timeline">
+                    <li>
+                        <span class="label">Step 1</span><br>
+                        <h5>Inspiration</h5>
+                        <span class="desc">We first thought of making our very own coffee, taking inspiration from a tea shop near our home.</span>
+                    </li>
+                    <li>
+                        <span class="label">Step 2</span><br>
+                        <h5>First Opening</h5>
+                        <span class="desc">We first opened as a small roadside stall near an office named "Coffee!". Soon, we got popularity at the area.</span>
+                    </li>
+                    <li>
+                        <span class="label">Step 3</span><br>
+                        <h5>Expansion</h5>
+                        <span class="desc">With the help of our neighbours we were able to buy some land to make our own shop.</span>
+                    </li>
+                    <li>
+                        <span class="label">Step 4</span><br>
+                        <h5>Temporary Lockdown</h5>
+                        <span class="desc">Due to COVID-19 we had to close our shop for sometime.</span>
+                    </li>
+                    <li>
+                        <span class="label">Step 5</span><br>
+                        <h5>Re-opening</h5>
+                        <span class="desc">A lot of customers were excited for the re-opening of our shop. We changed the name to "My Coffee Shop" soon after. We added more seats and better prices based on our experiences.</span>
+                    </li>
+                    <li>
+                        <span class="label">Now</span>
+                        <h5>Famous and Best</h5>
+                        <span class="desc">Today, we make world-class coffee along with a few snacks for the customers to have.</span>
+                    </li>
+                </ol>
+            </section>
+
+            <p class="display-4 headingSideMargin" id="menu">Menu</p>
+            <section class="container filter-all" id="menu-wrapper">
+                <button onclick="filter('all');">All</button>
+                <button onclick="filter('hot');">Hot Drinks</button>
+                <button onclick="filter('cold');">Cold Coffee</button>
+                <button onclick="filter('bakery');">Bakery & Sweets</button>
+                <button onclick="filter('snacks');" class="mb-5">Snacks</button>
+
+                <h1 class="hot cold">Coffee</h1>
+                <div class="row menuCat" id="coffee">
+                    <div class="col-lg-6 subMenu hot">
+                        <h2>Hot Coffee</h2>
+
+                        <ul>
+                            <li>Espresso — ₹140</li>
+                            <li>Black Coffee (Americano) — ₹180</li>
+                            <li>Cappuccino — ₹220</li>
+                            <li>Cafe Latte — ₹240</li>
+                            <li>Chocolate Coffee (Mocha) — ₹260</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 subMenu cold">
+                        <h2>Cold Coffee</h2>
+
+                        <ul>
+                            <li>Classic Cold Coffee — ₹220</li>
+                            <li>Iced Latte — ₹240</li>
+                            <li>Cold Coffee with Ice Cream — ₹260</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h1 class="hot bakery snacks">Snacks</h1>
+                <div class="row menuCat" id="snacks">
+                    <div class="col-lg-4 subMenu bakery">
+                        <h2>Bakery &amp; Sweet Treats</h2>
+
+                        <ul>
+                            <li>Butter Croissant — ₹190</li>
+                            <li>Chocolate Muffin — ₹180</li>
+                            <li>Brownie — ₹190</li>
+                            <li>Choco Chip Cookie — ₹120</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 subMenu snacks">
+                        <h2>Savoury Snacks</h2>
+
+                        <ul>
+                            <li>Veg Puff — ₹110</li>
+                            <li>Paneer Puff — ₹140</li>
+                            <li>Veg Grilled Sandwich — ₹240</li>
+                            <li>Paneer Grilled Sandwich — ₹270</li>
+                            <li>Cheese Garlic Bread — ₹220</li>
+                            <li>French Fries — ₹160</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 subMenu hot">
+                        <h2>Hot Drinks</h2>
+
+                        <ul>
+                            <li>Hot Chocolate — ₹250</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <script>
+            var last = "all";
+            var menu = document.getElementById("menu-wrapper");
+
+            function filter(categ){
+                menu.classList.remove("filter-" + last);
+                menu.classList.add("filter-" + categ);
+                last=categ;
+            }
+
+            var isDark = localStorage.getItem("dark") === "true";
+            var root = document.documentElement.style;
+
+            function applyTheme() {
+                if (isDark) {
+                    root.setProperty("--light", "rgb(58, 36, 36)");
+                    root.setProperty("--dark", "rgb(86, 54, 54)");
+                    root.setProperty("--vDark", "rgb(36, 21, 21)");
+                    root.setProperty("--txt", "rgb(245, 236, 236)");
+                } else {
+                    root.setProperty("--light", "rgb(199, 176, 176)");
+                    root.setProperty("--dark", "rgb(188, 161, 161)");
+                    root.setProperty("--vDark", "rgb(131, 81, 81)");
+                    root.setProperty("--txt", "black");
+                }
+
+                if (isDark) {
+                    root.setProperty("--logoFilter", "drop-shadow(0 0 2px rgb(245, 236, 236)) drop-shadow(0 0 1px rgb(245, 236, 236))");
+                } else {
+                    root.setProperty("--logoFilter", "none");
+                }
+            }
+
+            function mode(e) {
+                if (e) e.preventDefault();
+                isDark = !isDark;
+                localStorage.setItem("dark", isDark);
+                applyTheme();
+            }
+
+            applyTheme();
+
+        </script>
+
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
